@@ -13,6 +13,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="You Credit" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('youcredit_theme') || 'oscuro'; } catch (e) {}</script>
   <title>Registro de Préstamos | You Credit</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -372,6 +373,50 @@
       .install-actions { width: 100%; justify-content: flex-end; }
       .install-actions .btn { flex: 1; }
     }
+
+    html[data-theme="claro"] { color-scheme: light; --bg: #f3f5f9; --surface: #ffffff; --surface-2: #f7f9fc; --surface-3: #eef2f8; --border: rgba(15,23,42,.09); --border-hover: rgba(15,23,42,.22); --text: #0f1b2d; --text-2: #4b5d75; --text-3: #5f7088; --primary: #0e9f6e; --primary-2: #0b8559; --primary-glow: rgba(14,159,110,.22); --accent: #2563eb; --success: #0e9f6e; --success-bg: rgba(14,159,110,.12); --warning: #b45309; --warning-bg: rgba(245,158,11,.16); --danger: #dc2626; --danger-bg: rgba(220,38,38,.09); --radius: 16px; --radius-lg: 22px; --shadow: 0 8px 28px rgba(15,23,42,.12); }
+    html[data-theme="claro"] body { background-image: none; }
+    html[data-theme="claro"] .card, html[data-theme="claro"] .stat-card, html[data-theme="claro"] .loan-item { box-shadow: 0 1px 3px rgba(15,23,42,.07); }
+    html[data-theme="claro"] .progress-bar { background: rgba(15,23,42,.09); }
+    html[data-theme="claro"] .btn-primary { box-shadow: 0 4px 14px var(--primary-glow); }
+
+    html[data-theme="fintech"] { --bg: #12082a; --surface: #1b1040; --surface-2: #221552; --surface-3: #2b1b66; --border: rgba(190,170,255,.13); --border-hover: rgba(190,170,255,.3); --text: #f3eeff; --text-2: #b9acdf; --text-3: #9d8ecb; --primary: #a15cff; --primary-2: #8a3ff0; --primary-glow: rgba(161,92,255,.3); --accent: #ff6bd6; --radius: 18px; --radius-lg: 26px; }
+    html[data-theme="fintech"] body { background-image: radial-gradient(ellipse at 50% -10%, rgba(161,92,255,.38), transparent 60%); }
+    html[data-theme="fintech"] .stats-bar { grid-template-columns: repeat(3, 1fr); }
+    html[data-theme="fintech"] .stat-card:nth-child(3) { grid-column: 1 / -1; order: -1; padding: 24px 18px; text-align: center; border: 0; background: linear-gradient(135deg, #8a3ff0, #ff6bd6); }
+    html[data-theme="fintech"] .stat-card:nth-child(3) .stat-label { color: rgba(255,255,255,.85); }
+    html[data-theme="fintech"] .stat-card:nth-child(3) .stat-value { color: #fff; font-size: 2rem; }
+    html[data-theme="fintech"] .avatar { border-radius: 50%; }
+    html[data-theme="fintech"] .loan-item { border-radius: 20px; padding: 14px 16px; }
+    @media (max-width: 520px) { html[data-theme="fintech"] .stats-bar { grid-template-columns: 1fr 1fr; } html[data-theme="fintech"] .stat-card:nth-child(4) { grid-column: 1 / -1; } }
+
+    html[data-theme="compacto"] { --bg: #0f172a; --surface: #111c33; --surface-2: #111c33; --surface-3: #18254a; --border: rgba(148,163,184,.15); --border-hover: rgba(148,163,184,.32); --text: #e2e8f0; --text-2: #9aa9bf; --text-3: #7f8ea6; --primary: #38bdf8; --primary-2: #0ea5e9; --primary-glow: rgba(56,189,248,.2); --accent: #34d399; --radius: 8px; --radius-lg: 12px; }
+    html[data-theme="compacto"] body { background-image: none; }
+    html[data-theme="compacto"] .btn-primary { color: #04121f; box-shadow: none; }
+    html[data-theme="compacto"] .stats-bar { gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+    html[data-theme="compacto"] .stat-card { border: 0; border-radius: 0; border-right: 1px solid var(--border); padding: 10px 14px; background: transparent; }
+    html[data-theme="compacto"] .stat-card:last-child { border-right: 0; }
+    html[data-theme="compacto"] .loan-item { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; padding: 8px 6px; }
+    html[data-theme="compacto"] .loan-item:hover { background: var(--surface-3); }
+    html[data-theme="compacto"] .avatar { width: 34px; height: 34px; border-radius: 50%; font-size: .75rem; }
+    html[data-theme="compacto"] .progress-bar { display: none; }
+    @media (max-width: 640px) { html[data-theme="compacto"] .stat-card:nth-child(2n) { border-right: 0; } html[data-theme="compacto"] .stat-card:nth-child(-n+2) { border-bottom: 1px solid var(--border); } }
+
+    .btn-ghost.btn-on { color: var(--primary); border-color: var(--primary); }
+    #notifPrompt { display: none; position: fixed; z-index: 700; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); width: min(440px, calc(100vw - 32px)); align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px; background: var(--surface); border: 1px solid var(--border-hover); border-radius: var(--radius); box-shadow: var(--shadow); }
+    #notifPrompt .np-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); background: var(--primary-glow); flex-shrink: 0; }
+    #notifPrompt .np-text { flex: 1; min-width: 0; font-size: .82rem; color: var(--text-2); }
+    #notifPrompt .np-text b { display: block; color: var(--text); font-size: .9rem; margin-bottom: 2px; }
+    #notifPrompt .np-actions { display: flex; gap: 8px; width: 100%; }
+    #notifPrompt .np-actions .btn { flex: 1; }
+    @media (max-width: 640px) { #notifPrompt { bottom: calc(86px + env(safe-area-inset-bottom)); } }
+    #themeMenu { display: none; position: fixed; z-index: 800; top: calc(76px + env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); width: min(310px, calc(100vw - 32px)); padding: 8px; background: var(--surface); border: 1px solid var(--border-hover); border-radius: var(--radius); box-shadow: var(--shadow); }
+    #themeMenu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+    #themeMenu button:hover { background: var(--surface-3); }
+    #themeMenu button.on { border-color: var(--primary); }
+    #themeMenu i { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; border: 1px solid var(--border-hover); }
+    #themeMenu b { display: block; font-size: .88rem; }
+    #themeMenu small { display: block; font-size: .74rem; color: var(--text-3); margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -405,7 +450,8 @@
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         Nuevo préstamo
       </button>
-      <button class="btn btn-ghost btn-icon" id="bellBtn" title="Activar avisos" aria-label="Avisos de vencimiento">🔕</button>
+      <button class="btn btn-ghost btn-icon" id="themeBtn" title="Cambiar diseño" aria-label="Cambiar diseño"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></button>
+      <button class="btn btn-ghost btn-icon" id="bellBtn" title="Activar avisos" aria-label="Avisos de vencimiento"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></svg></button>
       <button class="btn btn-ghost btn-icon" id="exportBtn" title="Descargar respaldo" aria-label="Descargar respaldo">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </button>
@@ -607,6 +653,17 @@
   </section>
 </div>
 
+<div id="notifPrompt" role="dialog" aria-label="Avisos de vencimiento">
+  <div class="np-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+  <div class="np-text"><b>Avisos de cobros</b>¿Quieres que te avisemos cuando un préstamo venza o esté por vencer?</div>
+  <div class="np-actions"><button class="btn btn-primary" id="npYes">Activar</button><button class="btn btn-ghost" id="npNo">Desactivar</button></div>
+</div>
+<div id="themeMenu" role="menu">
+  <button data-theme="oscuro"><i style="background:linear-gradient(135deg,#4f8cff,#06d6a0)"></i><span><b>Oscuro</b><small>El diseño actual</small></span></button>
+  <button data-theme="claro"><i style="background:linear-gradient(135deg,#ffffff,#0e9f6e)"></i><span><b>Claro</b><small>Limpio y luminoso, estilo app bancaria</small></span></button>
+  <button data-theme="fintech"><i style="background:linear-gradient(135deg,#8a3ff0,#ff6bd6)"></i><span><b>Fintech</b><small>Saldo grande arriba, estilo billetera digital</small></span></button>
+  <button data-theme="compacto"><i style="background:linear-gradient(135deg,#0f172a,#38bdf8)"></i><span><b>Compacto</b><small>Lista densa, ideal con muchos préstamos</small></span></button>
+</div>
 <div id="photoModal"><img id="modalImg" src="" alt="Foto ampliada" /></div>
 <div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo" style="display:none">Deshacer</button></div>
 
@@ -1302,9 +1359,13 @@
     $('#alertText').textContent = '⚠ ' + Notificador.texto(r);
     b.style.display = 'flex';
   }
+  const ico = d => `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${d}</svg>`;
+  const BELL = ico('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>');
+  const BELL_OFF = ico('<path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/>');
   function renderBell() {
     const on = notificador.activo;
-    $('#bellBtn').textContent = on ? '🔔' : '🔕'; $('#bellBtn').title = on ? 'Avisos activados' : 'Activar avisos';
+    $('#bellBtn').innerHTML = on ? BELL : BELL_OFF; $('#bellBtn').classList.toggle('btn-on', on);
+    $('#bellBtn').title = on ? 'Avisos activados' : 'Activar avisos';
   }
   const revisarAvisos = () => notificador.revisar(loans);
   $('#bellBtn').onclick = async () => {
@@ -1375,6 +1436,35 @@
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
   }
+
+  const preguntado = () => { try { return localStorage.getItem('youcredit_avisos_preguntado'); } catch (e) { return '1'; } };
+  function cerrarPregunta() {
+    $('#notifPrompt').style.display = 'none';
+    try { localStorage.setItem('youcredit_avisos_preguntado', '1'); } catch (e) {}
+  }
+  $('#npYes').onclick = async () => {
+    const ok = await notificador.activar();
+    cerrarPregunta(); renderBell();
+    toast(ok ? 'Avisos activados' : 'No se pudo activar: revisa los permisos del navegador');
+    if (ok) revisarAvisos();
+  };
+  $('#npNo').onclick = () => { notificador.desactivar(); cerrarPregunta(); renderBell(); toast('Avisos desactivados'); };
+  setTimeout(() => {
+    if (notificador.soportado && Notification.permission === 'default' && !preguntado()) $('#notifPrompt').style.display = 'flex';
+  }, 1900);
+
+  const TEMAS = { oscuro: '#060c14', claro: '#f3f5f9', fintech: '#12082a', compacto: '#0f172a' };
+  function aplicarTema(t) {
+    if (!TEMAS[t]) t = 'oscuro';
+    document.documentElement.dataset.theme = t;
+    document.querySelector('meta[name="theme-color"]').content = TEMAS[t];
+    document.querySelectorAll('#themeMenu button').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
+    try { localStorage.setItem('youcredit_theme', t); } catch (e) {}
+  }
+  $('#themeBtn').onclick = () => { const m = $('#themeMenu'); m.style.display = m.style.display === 'block' ? 'none' : 'block'; };
+  $('#themeMenu').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { aplicarTema(b.dataset.theme); $('#themeMenu').style.display = 'none'; } });
+  document.addEventListener('click', e => { if (!e.target.closest('#themeMenu, #themeBtn')) $('#themeMenu').style.display = 'none'; });
+  aplicarTema(document.documentElement.dataset.theme);
 
   load();
   renderBell(); revisarAvisos();
