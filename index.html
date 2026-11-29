@@ -410,6 +410,18 @@
     #notifPrompt .np-actions { display: flex; gap: 8px; width: 100%; }
     #notifPrompt .np-actions .btn { flex: 1; }
     @media (max-width: 640px) { #notifPrompt { bottom: calc(86px + env(safe-area-inset-bottom)); } }
+    #tutorial { display: none; position: fixed; inset: 0; z-index: 900; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.6); }
+    .tu-card { width: min(420px, 100%); padding: 26px 22px 18px; text-align: center; background: var(--surface); border: 1px solid var(--border-hover); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+    .tu-icon { width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 18px; display: flex; align-items: center; justify-content: center; color: var(--primary); background: var(--primary-glow); }
+    .tu-icon svg { width: 28px; height: 28px; }
+    .tu-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
+    .tu-text { font-size: .88rem; line-height: 1.55; color: var(--text-2); min-height: 4.6em; }
+    .tu-dots { display: flex; justify-content: center; gap: 6px; margin: 16px 0 4px; min-height: 8px; }
+    .tu-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--border-hover); }
+    .tu-dots i.on { background: var(--primary); width: 18px; border-radius: 4px; }
+    .tu-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .tu-actions .btn { flex: 1; }
+    #tuSkip { margin-top: 12px; }
     #themeMenu { display: none; position: fixed; z-index: 800; top: calc(76px + env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); width: min(310px, calc(100vw - 32px)); padding: 8px; background: var(--surface); border: 1px solid var(--border-hover); border-radius: var(--radius); box-shadow: var(--shadow); }
     #themeMenu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
     #themeMenu button:hover { background: var(--surface-3); }
@@ -508,6 +520,7 @@
   <footer>
     <div id="backupInfo"></div>
     <div><button class="install-link" id="installFooter" style="display:none">Instalar la app</button></div>
+    <div><button class="install-link" id="helpFooter">Ver tutorial</button></div>
     <div>Fase ALPHA 1.2 · Derechos reservados en YouDevX</div>
   </footer>
 </div>
@@ -653,6 +666,16 @@
   </section>
 </div>
 
+<div id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tuTitle">
+  <div class="tu-card">
+    <div class="tu-icon" id="tuIcon"></div>
+    <div class="tu-title" id="tuTitle"></div>
+    <div class="tu-text" id="tuText"></div>
+    <div class="tu-dots" id="tuDots"></div>
+    <div class="tu-actions"><button class="btn btn-ghost" id="tuBack">Atrás</button><button class="btn btn-primary" id="tuNext">Siguiente</button></div>
+    <button class="link-btn" id="tuSkip">Saltar tutorial</button>
+  </div>
+</div>
 <div id="notifPrompt" role="dialog" aria-label="Avisos de vencimiento">
   <div class="np-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
   <div class="np-text"><b>Avisos de cobros</b>¿Quieres que te avisemos cuando un préstamo venza o esté por vencer?</div>
@@ -1449,8 +1472,45 @@
     if (ok) revisarAvisos();
   };
   $('#npNo').onclick = () => { notificador.desactivar(); cerrarPregunta(); renderBell(); toast('Avisos desactivados'); };
-  setTimeout(() => {
+  function preguntarAvisos() {
     if (notificador.soportado && Notification.permission === 'default' && !preguntado()) $('#notifPrompt').style.display = 'flex';
+  }
+
+  const TU_KEY = 'youcredit_tutorial';
+  const PASOS = [
+    { i: ico('<path d="M12 5v14M5 12h14"/>'), t: 'Crear un préstamo', d: 'Toca "Nuevo préstamo" (en el celular, el botón + de abajo). Escribe el nombre, la cédula, el monto y la fecha de cobro. El teléfono y la foto son opcionales.' },
+    { i: ico('<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>'), t: 'Interés y mora', d: 'Si pones un interés mensual, el saldo crece cada día. Si pones mora diaria, se suma un recargo por cada día vencido. La app lo calcula sola.' },
+    { i: ico('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'), t: 'Tu lista de cobros', d: 'Cada préstamo muestra su saldo, su estado y los días que faltan para cobrar. Los botones de arriba (Vencidos, Hoy, Próximos 7 días) filtran la lista, y el buscador encuentra por nombre, cédula o teléfono.' },
+    { i: ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'), t: 'Detalle del préstamo', d: 'Toca un préstamo para abrir su menú: la foto, WhatsApp para recordarle el pago, Llamar, Editar y Eliminar. El botón Editar de la lista abre directo el formulario.' },
+    { i: ico('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>'), t: 'Registrar pagos', d: 'En el detalle escribe el monto y la fecha y toca "Agregar pago", o usa "Pagar saldo completo". El saldo y el estado se actualizan solos. Si borras un pago por error, puedes deshacerlo.' },
+    { i: BELL, t: 'Avisos de vencimiento', d: 'Con la campana activas los avisos. La app te avisa de los préstamos vencidos o por vencer al abrirla y cada 30 minutos mientras esté abierta.' },
+    { i: ico('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'), t: 'Respaldo y diseño', d: 'Tus datos se guardan solo en este dispositivo: descarga un respaldo con el botón de descarga y restáuralo con el de importar. La paleta cambia el diseño de la app.' }
+  ];
+  let paso = -1;
+  function tuRender() {
+    const q = paso < 0, p = PASOS[paso];
+    $('#tuIcon').innerHTML = q ? ico('<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>') : p.i;
+    $('#tuTitle').textContent = q ? '¡Bienvenido a YouCredit!' : p.t;
+    $('#tuText').textContent = q ? '¿Quieres ver un tutorial rápido de cómo usar la app?' : p.d;
+    $('#tuDots').innerHTML = q ? '' : PASOS.map((_, i) => `<i class="${i === paso ? 'on' : ''}"></i>`).join('');
+    $('#tuSkip').style.display = q ? 'none' : '';
+    $('#tuBack').textContent = q ? 'Ahora no' : 'Atrás';
+    $('#tuBack').disabled = paso === 0;
+    $('#tuNext').textContent = q ? 'Ver tutorial' : paso === PASOS.length - 1 ? 'Empezar' : 'Siguiente';
+  }
+  function abrirTutorial(pregunta) { paso = pregunta ? -1 : 0; tuRender(); $('#tutorial').style.display = 'flex'; }
+  function cerrarTutorial() {
+    $('#tutorial').style.display = 'none';
+    try { localStorage.setItem(TU_KEY, '1'); } catch (e) {}
+    preguntarAvisos();
+  }
+  $('#tuNext').onclick = () => { if (paso === PASOS.length - 1) cerrarTutorial(); else { paso++; tuRender(); } };
+  $('#tuBack').onclick = () => { if (paso < 0) cerrarTutorial(); else if (paso > 0) { paso--; tuRender(); } };
+  $('#tuSkip').onclick = cerrarTutorial;
+  $('#helpFooter').onclick = () => abrirTutorial(false);
+  setTimeout(() => {
+    let visto = null; try { visto = localStorage.getItem(TU_KEY); } catch (e) {}
+    if (visto) preguntarAvisos(); else abrirTutorial(true);
   }, 1900);
 
   const TEMAS = { oscuro: '#060c14', claro: '#f3f5f9', fintech: '#12082a', compacto: '#0f172a' };
